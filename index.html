@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Estudio — Sistema de Pedidos</title>
+  <meta name="description" content="AURA ESTUDIO · Diseño & Marketing Estratégico">
+  <link rel="icon" type="image/png" href="images/logo-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body class="theme-dia">
+
+<!-- THEME TOGGLE (persistent day/night) -->
+<div class="theme-toggle" id="theme-toggle">
+  <i class="fas fa-sun" style="color:var(--gold);font-size:13px;"></i>
+  <button class="active" onclick="setTheme('dia')">DÍA</button>
+  <button onclick="setTheme('noche')">NOCHE</button>
+  <i class="fas fa-moon" style="font-size:12px;"></i>
+</div>
+
+<!-- ===================== SCREEN 0: HOME ===================== -->
+<div id="screen-welcome" class="screen active">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center;min-height:100vh;">
+    <div class="anim-fadeInDown">
+      <img src="images/logo-full.png" alt="Aura Estudio" class="home-logo" id="home-logo"
+           onerror="this.onerror=null;this.src='images/logo-icon.png';">
+    </div>
+    <div class="anim-fadeInUp d2">
+      <h1 class="home-brand">AURA <span class="home-brand-light">ESTUDIO</span></h1>
+    </div>
+    <div class="anim-fadeInUp d3">
+      <p class="home-subtitle">DISEÑO <span class="gold-amp">&amp;</span> MARKETING ESTRATÉGICO</p>
+    </div>
+    <div class="anim-fadeInUp d3" style="margin-top:8px;">
+      <p style="font-size:clamp(11px,1.5vw,14px);font-weight:400;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;">Impresión Gráfica, Diseño y Desarrollo Web.</p>
+    </div>
+    <div class="anim-fadeInUp d4" style="margin-top:10px;">
+      <p style="font-size:clamp(12px,1.6vw,15px);font-weight:500;letter-spacing:1px;color:var(--text-secondary);font-style:italic;">Todo lo que necesitás para potenciar tu marca.</p>
+    </div>
+    <div class="anim-fadeInUp d5" style="margin-top:44px;">
+      <button class="btn btn-outline-gold btn-lg" onclick="navigateTo('triage')" style="min-width:200px;">Comenzar</button>
+    </div>
+    <div class="anim-fadeIn d6" style="margin-top:56px;">
+      <div class="footer-link">¿Ya sos cliente? <a href="#" onclick="navigateTo('tracking-lookup');return false;">Consultá tu pedido →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 1: TRIAGE ===================== -->
+<div id="screen-triage" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step">Paso 1 de 4</span>
+  </header>
+  <div style="flex:1;padding:36px 24px;">
+    <div class="container" style="max-width:1000px;text-align:center;">
+      <h1 class="anim-fadeInUp" style="font-size:clamp(26px,4.5vw,42px);font-weight:800;margin-bottom:12px;">¿Cómo evolucionamos tu marca?</h1>
+      <p class="anim-fadeInUp d1" style="color:var(--text-secondary);font-size:15px;margin-bottom:36px;max-width:550px;margin-left:auto;margin-right:auto;">Seleccioná tu punto de partida, te acompañamos en cada paso.</p>
+      <div class="grid-2 anim-fadeInUp d2" style="gap:24px;">
+        <!-- EXPRESS -->
+        <div class="triage-card" onclick="App.flow='express';navigateTo('express')">
+          <div class="card-img" style="background-image:url('images/triage-express.jpg');background-size:cover;background-position:center;">
+            <div class="card-badge"><p><strong>*Tip:</strong> Archivos listos para producción permiten procesos más ágiles y precisos.</p></div>
+          </div>
+          <div class="card-body" style="text-align:center;">
+            <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:6px;">
+              <i class="fas fa-file-export" style="color:var(--gold);font-size:16px;"></i>
+              <h3 style="font-size:16px;font-weight:800;text-transform:uppercase;">Producción de Alta Fidelidad</h3>
+            </div>
+            <span style="color:var(--text-muted);font-size:12px;">(Express)</span>
+            <p style="color:var(--text-secondary);font-size:13px;margin:10px 0 16px;line-height:1.6;">Impresiones, cortes y piezas gráficas listas para producir.<br>Tarjetas, folletos, vinilos y más, con tiempos optimizados y resultados cuidados.</p>
+            <span class="btn btn-primary btn-sm btn-block">Cargar Archivos →</span>
+          </div>
+        </div>
+        <!-- PREMIUM -->
+        <div class="triage-card" onclick="App.flow='premium';navigateTo('premium')">
+          <div class="card-img" style="background-image:url('images/triage-premium.jpg');background-size:cover;background-position:center;">
+            <div class="card-badge"><p><strong>*Aura Vision:</strong> El diseño estratégico es el mecanismo de tu posicionamiento.</p></div>
+          </div>
+          <div class="card-body" style="text-align:center;">
+            <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:6px;">
+              <i class="fas fa-user-tie" style="color:var(--gold);font-size:16px;"></i>
+              <h3 style="font-size:16px;font-weight:800;text-transform:uppercase;">Consultoría Estratégica Integral</h3>
+            </div>
+            <span style="color:var(--text-muted);font-size:12px;">(Premium)</span>
+            <p style="color:var(--text-secondary);font-size:13px;margin:10px 0 16px;line-height:1.6;">Construcción de Marca, Posicionamiento y Ecosistema Visual.<br>Diseñamos e implementamos soluciones a medida.</p>
+            <span class="btn btn-primary btn-sm btn-block">Agendar cita estratégica →</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-link" style="margin-top:28px;">¿Ya sos cliente? <a href="#" onclick="navigateTo('tracking-lookup');return false;">Consultá tu pedido →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 2A: EXPRESS ===================== -->
+<div id="screen-express" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step">Paso 2 de 4 — Express</span>
+  </header>
+  <div style="flex:1;padding:36px 24px;">
+    <div class="container" style="max-width:1100px;">
+      <h2 class="anim-fadeInUp" style="font-size:18px;font-weight:800;text-transform:uppercase;margin-bottom:18px;">Carga tu archivo</h2>
+      <div class="upload-zone anim-fadeInUp d1" id="upload-zone" onclick="document.getElementById('file-input').click();">
+        <input type="file" id="file-input" accept=".pdf,.ai,.dxf,.svg,.eps,.png,.jpg" style="display:none;" onchange="handleFileUpload(event)">
+        <i class="fas fa-file-arrow-up" style="font-size:38px;color:var(--gold-muted);margin-bottom:10px;"></i>
+        <p style="font-size:14px;color:var(--text-secondary);">Arrastra y suelta tu archivo aquí (.pdf, .ai, .dxf - máx. 50MB)</p>
+        <button class="btn btn-outline btn-sm" style="margin-top:12px;" onclick="event.stopPropagation();document.getElementById('file-input').click();">Examinar</button>
+      </div>
+      <div class="anim-fadeInUp d2" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:10px;">
+        <div class="tip-badge" style="flex:1;min-width:200px;"><strong>*Tip:</strong> Los archivos vectoriales garantizan nitidez y escalabilidad perfecta.</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><i class="fas fa-clipboard-list" style="color:var(--gold);"></i> Estado: <span id="upload-status" style="color:var(--gold);font-weight:600;">Pendiente</span></div>
+      </div>
+
+      <h2 class="anim-fadeInUp d3" style="font-size:clamp(20px,3.5vw,32px);font-weight:800;text-align:center;margin:40px 0 10px;">¿Qué deseas hacer?</h2>
+      <p style="text-align:center;color:var(--text-muted);font-size:13px;margin-bottom:24px;">Seleccioná un servicio para configurarlo</p>
+
+      <div class="grid-4 anim-fadeInUp d4" id="express-services-grid">
+        <div class="card service-card" data-service="impresion-digital" onclick="selectExpressAndGo(this)">
+          <div style="text-align:center;margin-bottom:8px;"><i class="fas fa-print" style="font-size:26px;color:var(--gold-muted);"></i></div>
+          <h4 style="font-size:14px;font-weight:700;margin-bottom:5px;">Impresión Digital</h4>
+          <p style="font-size:11px;color:var(--text-secondary);margin-bottom:5px;">Tirajes cortos con calidad profesional.</p>
+          <p style="font-size:10px;color:var(--text-muted);">• A mayor cantidad, menor precio unitario</p>
+        </div>
+        <div class="card service-card" data-service="stickers" onclick="selectExpressAndGo(this)">
+          <div style="text-align:center;margin-bottom:8px;"><i class="fas fa-sticky-note" style="font-size:26px;color:var(--gold-muted);"></i></div>
+          <h4 style="font-size:14px;font-weight:700;margin-bottom:5px;">Stickers / Vinilo</h4>
+          <p style="font-size:11px;color:var(--text-secondary);margin-bottom:5px;">Vinilo impreso y domo (resinado).</p>
+          <p style="font-size:10px;color:var(--text-muted);">• +50 uds -10% | +100 uds -20%</p>
+        </div>
+        <div class="card service-card" data-service="tarjetas" onclick="selectExpressAndGo(this)">
+          <div style="text-align:center;margin-bottom:8px;"><i class="fas fa-id-card" style="font-size:26px;color:var(--gold-muted);"></i></div>
+          <h4 style="font-size:14px;font-weight:700;margin-bottom:5px;">Tarjetas Personales</h4>
+          <p style="font-size:11px;color:var(--text-secondary);margin-bottom:5px;">Simple y Premium con terminación superior.</p>
+          <p style="font-size:10px;color:var(--text-muted);">• Desde 50 hasta 500 unidades</p>
+        </div>
+        <div class="card service-card" data-service="flyers" onclick="selectExpressAndGo(this)">
+          <div style="text-align:center;margin-bottom:8px;"><i class="fas fa-newspaper" style="font-size:26px;color:var(--gold-muted);"></i></div>
+          <h4 style="font-size:14px;font-weight:700;margin-bottom:5px;">Folletos / Flyers</h4>
+          <p style="font-size:11px;color:var(--text-secondary);margin-bottom:5px;">Simple faz, doble faz, dípticos y trípticos.</p>
+          <p style="font-size:10px;color:var(--text-muted);">• 10×15 cm y 20×30 cm</p>
+        </div>
+        <div class="card service-card" data-service="vinilos" onclick="selectExpressAndGo(this)">
+          <div style="text-align:center;margin-bottom:8px;"><i class="fas fa-paint-roller" style="font-size:26px;color:var(--gold-muted);"></i></div>
+          <h4 style="font-size:14px;font-weight:700;margin-bottom:5px;">Vinilo Vehicular / Vidrieras</h4>
+          <p style="font-size:11px;color:var(--text-secondary);margin-bottom:5px;">Corte e impreso $27.000/m².</p>
+          <p style="font-size:10px;color:var(--text-muted);">• Instalación desde $25.000</p>
+        </div>
+        <div class="card service-card" data-service="lonas" onclick="selectExpressAndGo(this)">
+          <div style="text-align:center;margin-bottom:8px;"><i class="fas fa-chalkboard" style="font-size:26px;color:var(--gold-muted);"></i></div>
+          <h4 style="font-size:14px;font-weight:700;margin-bottom:5px;">Lonas & Banners</h4>
+          <p style="font-size:11px;color:var(--text-secondary);margin-bottom:5px;">Gran formato + Portabanner metálico $89.000.</p>
+          <p style="font-size:10px;color:var(--text-muted);">• $27.000/m²</p>
+        </div>
+        <div class="card service-card" data-service="espacios-fachadas" onclick="selectExpressAndGo(this)">
+          <div style="text-align:center;margin-bottom:8px;"><i class="fas fa-store" style="font-size:26px;color:var(--gold-muted);"></i></div>
+          <h4 style="font-size:14px;font-weight:700;margin-bottom:5px;">Espacios & Fachadas</h4>
+          <p style="font-size:11px;color:var(--text-secondary);margin-bottom:5px;">Diseño integral, interiorismo, ploteo y renders.</p>
+          <p style="font-size:10px;color:var(--text-muted);">• Desde $270.000/metro lineal</p>
+        </div>
+        <div class="card service-card" data-service="carteleria-luminica" onclick="selectExpressAndGo(this)">
+          <div style="text-align:center;margin-bottom:8px;"><i class="fas fa-lightbulb" style="font-size:26px;color:var(--gold-muted);"></i></div>
+          <h4 style="font-size:14px;font-weight:700;margin-bottom:5px;">Cartelería Lumínica</h4>
+          <p style="font-size:11px;color:var(--text-secondary);margin-bottom:5px;">Rótulos luminosos de alto impacto visual Día y Noche.</p>
+          <p style="font-size:10px;color:var(--text-muted);">• Desde $270.000/metro lineal</p>
+        </div>
+      </div>
+
+      <!-- TOTAL BLOCK (inline, not floating) -->
+      <div id="total-block" class="total-block" style="display:none;">
+        <div class="total-info"><i class="fas fa-shopping-cart" style="color:var(--gold);"></i><span id="cart-count">0 servicios</span></div>
+        <div class="total-amount" id="cart-total-display">$0</div>
+        <button class="btn btn-gold btn-sm" onclick="navigateTo('delivery')">Continuar <i class="fas fa-arrow-right"></i></button>
+      </div>
+
+      <div class="footer-link" style="margin-top:20px;">
+        <a href="#" onclick="navigateTo('triage');return false;">← Volver a Triaje</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 2B: PREMIUM ===================== -->
+<div id="screen-premium" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step">Consultoría Premium</span>
+  </header>
+  <div style="flex:1;padding:40px 24px;">
+    <div class="container" style="max-width:1000px;">
+      <h1 class="anim-fadeInUp" style="font-size:clamp(22px,3.5vw,32px);font-weight:700;text-align:center;margin-bottom:8px;">Tu visión, nuestra estrategia.</h1>
+      <div class="aura-divider anim-fadeInUp d1"></div>
+      <p class="anim-fadeInUp d1" style="text-align:center;color:var(--text-secondary);font-size:14px;margin-bottom:36px;">Elegí el servicio que mejor se adapte a tu necesidad.</p>
+      <div class="grid-3 anim-fadeInUp d2" id="premium-services-grid">
+        <div class="card" onclick="selectPremiumAndGo('identidad-marca')">
+          <div style="text-align:center;margin-bottom:10px;"><i class="fas fa-palette" style="font-size:26px;color:var(--gold);"></i></div>
+          <h4 style="font-size:15px;font-weight:700;margin-bottom:5px;">Identidad de Marca</h4>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">Logo, paleta de colores, tipografías y sistema visual completo.</p>
+          <p style="font-size:11px;font-style:italic;color:var(--gold);">🔶 Define cómo te percibe el mundo</p>
+        </div>
+        <div class="card" onclick="selectPremiumAndGo('diseno-grafico')">
+          <div style="text-align:center;margin-bottom:10px;"><i class="fas fa-pen-ruler" style="font-size:26px;color:var(--gold);"></i></div>
+          <h4 style="font-size:15px;font-weight:700;margin-bottom:5px;">Diseño Gráfico Comercial</h4>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">Piezas visuales para comunicar, promocionar y sostener tu marca.</p>
+          <p style="font-size:11px;font-style:italic;color:var(--gold);">🔶 Comunica con claridad y coherencia</p>
+        </div>
+        <div class="card" onclick="selectPremiumAndGo('carteleria-senaletica')">
+          <div style="text-align:center;margin-bottom:10px;"><i class="fas fa-signs-post" style="font-size:26px;color:var(--gold);"></i></div>
+          <h4 style="font-size:15px;font-weight:700;margin-bottom:5px;">Cartelería & Señalética</h4>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">Carteles, señalización interior y exterior, vía pública.</p>
+          <p style="font-size:11px;font-style:italic;color:var(--gold);">🔶 Guía y atrae a tu público objetivo</p>
+        </div>
+        <div class="card" onclick="selectPremiumAndGo('espacios-fachadas-premium')">
+          <div style="text-align:center;margin-bottom:10px;"><i class="fas fa-building" style="font-size:26px;color:var(--gold);"></i></div>
+          <h4 style="font-size:15px;font-weight:700;margin-bottom:5px;">Espacios & Fachadas</h4>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">Diseño de locales, vidrieras y fachadas comerciales.</p>
+          <p style="font-size:11px;font-style:italic;color:var(--gold);">🔶 Transforma espacios en experiencias de marca</p>
+        </div>
+        <div class="card" onclick="selectPremiumAndGo('automatismos-ia')">
+          <div style="text-align:center;margin-bottom:10px;"><i class="fas fa-robot" style="font-size:26px;color:var(--gold);"></i></div>
+          <h4 style="font-size:15px;font-weight:700;margin-bottom:5px;">Automatismos & Herramientas IA</h4>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">Flujos, herramientas y soluciones que optimizan procesos y comunicación.</p>
+          <p style="font-size:11px;font-style:italic;color:var(--gold);">🔶 Ahorra tiempo y mejora la eficiencia operativa</p>
+        </div>
+        <div class="card" onclick="navigateTo('express')" style="cursor:pointer;">
+          <div style="text-align:center;margin-bottom:10px;"><i class="fas fa-print" style="font-size:26px;color:var(--gold);"></i></div>
+          <h4 style="font-size:15px;font-weight:700;margin-bottom:5px;">IMPRESIONES (Producción Gráfica)</h4>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">Tus diseños en formatos físicos con terminación profesional.</p>
+          <p style="font-size:11px;font-style:italic;color:var(--gold);">🔶 Lleva tu marca al plano tangible con calidad</p>
+          <div style="margin-top:14px;"><span class="btn btn-dark btn-sm btn-block">Producción Express →</span></div>
+        </div>
+      </div>
+      <div class="footer-link" style="margin-top:28px;"><a href="#" onclick="navigateTo('triage');return false;">← Volver a Triaje</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: PREMIUM DETAIL ===================== -->
+<div id="screen-premium-detail" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step">Detalle del Servicio</span>
+  </header>
+  <div style="flex:1;padding:36px 24px;">
+    <div class="container container-sm" id="premium-detail-content"></div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 3: CONFIGURATOR ===================== -->
+<div id="screen-configurator" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step">Paso 2 de 4 — Configuración</span>
+  </header>
+  <div style="flex:1;padding:36px 24px;">
+    <div class="container container-sm">
+      <h2 class="anim-fadeInUp" style="font-size:22px;font-weight:800;text-align:center;margin-bottom:6px;" id="config-title">Configurá tu pedido</h2>
+      <div class="aura-divider anim-fadeInUp d1"></div>
+      <p class="anim-fadeInUp d1" style="text-align:center;color:var(--text-muted);font-size:13px;margin-bottom:28px;" id="config-subtitle">Seleccioná las opciones</p>
+      <div id="config-form-container" class="anim-fadeInUp d2" style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:24px;"></div>
+      <div class="anim-fadeInUp d3" style="margin-top:18px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:18px;">
+        <div class="summary-row"><span style="color:var(--text-muted);">Total estimado</span><span style="font-size:22px;font-weight:800;color:var(--gold);" id="config-price">$0</span></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:22px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="goBackFromConfig()"><i class="fas fa-arrow-left"></i> Volver</button>
+        <button class="btn btn-gold" onclick="addServiceToCart()">Agregar al pedido <i class="fas fa-plus"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 4: DELIVERY ===================== -->
+<div id="screen-delivery" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step">Paso 3 de 4 — Entrega</span>
+  </header>
+  <div style="flex:1;padding:36px 24px;">
+    <div class="container container-sm">
+      <h2 class="anim-fadeInUp" style="font-size:clamp(20px,3.5vw,28px);font-weight:700;text-align:center;margin-bottom:8px;">Elegí el tiempo de entrega</h2>
+      <div class="aura-divider anim-fadeInUp d1"></div>
+      <p class="anim-fadeInUp d1" style="text-align:center;color:var(--text-secondary);font-size:13px;margin-bottom:30px;">El tiempo elegido impacta en el proceso y la calidad.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="delivery-option selected" data-delivery="standard" onclick="selectDelivery('standard')">
+          <div class="badge" style="background:var(--success);color:#fff;">Recomendada</div>
+          <h4 style="font-size:16px;font-weight:700;margin-bottom:3px;"><i class="fas fa-clock" style="color:var(--gold);margin-right:8px;"></i>Estándar</h4>
+          <p style="font-size:13px;color:var(--gold);font-weight:600;">10–15 días hábiles</p>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Tiempo óptimo para análisis, diseño y revisión cuidadosa.</p>
+        </div>
+        <div class="delivery-option" data-delivery="priority" onclick="selectDelivery('priority')">
+          <div class="badge">+15%</div>
+          <h4 style="font-size:16px;font-weight:700;margin-bottom:3px;"><i class="fas fa-bolt" style="color:var(--warning);margin-right:8px;"></i>Prioritaria</h4>
+          <p style="font-size:13px;color:var(--gold);font-weight:600;">7–10 días hábiles</p>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Para proyectos con fechas cercanas.</p>
+        </div>
+        <div class="delivery-option" data-delivery="urgent" onclick="selectDelivery('urgent')">
+          <div class="badge" style="background:var(--danger);">+25%</div>
+          <h4 style="font-size:16px;font-weight:700;margin-bottom:3px;"><i class="fas fa-fire" style="color:var(--danger);margin-right:8px;"></i>Urgente</h4>
+          <p style="font-size:13px;color:var(--gold);font-weight:600;">≤ 7 días hábiles</p>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Prioridad máxima con costo adicional.</p>
+        </div>
+      </div>
+      <div style="margin-top:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:20px;">
+        <div class="summary-row"><span style="color:var(--text-muted);">Subtotal</span><span style="font-weight:600;" id="delivery-subtotal">$0</span></div>
+        <div class="summary-row"><span style="color:var(--text-muted);">Recargo</span><span style="font-weight:600;color:var(--gold);" id="delivery-surcharge">$0</span></div>
+        <div class="summary-row total"><span>Total estimado</span><span class="price" id="delivery-total">$0</span></div>
+      </div>
+      <div style="text-align:center;margin-top:24px;">
+        <button class="btn btn-gold btn-lg" onclick="navigateTo('client-form')">Continuar <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="footer-link"><a href="#" onclick="navigateTo('express');return false;">← Volver</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 5: CLIENT FORM ===================== -->
+<div id="screen-client-form" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step">Paso 4 de 4 — Datos</span>
+  </header>
+  <div style="flex:1;padding:36px 24px;">
+    <div class="container container-sm">
+      <h2 class="anim-fadeInUp" style="font-size:clamp(20px,3.5vw,28px);font-weight:700;text-align:center;margin-bottom:8px;"><i class="fas fa-user" style="color:var(--gold);margin-right:8px;"></i>Datos del Cliente</h2>
+      <div class="aura-divider anim-fadeInUp d1"></div>
+      <div class="anim-fadeInUp d2" style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:24px;">
+        <div class="form-group"><label class="form-label">Nombre y Apellido *</label><input type="text" class="form-input" id="client-name" placeholder="Ej: María González" required></div>
+        <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="client-email" placeholder="tu@email.com" required></div>
+        <div class="form-group"><label class="form-label">Teléfono (WhatsApp) *</label><input type="tel" class="form-input" id="client-phone" placeholder="+54 9 XXXX XX-XXXX" required></div>
+        <div class="form-group"><label class="form-label">Contanos sobre tu proyecto</label><textarea class="form-input" id="client-notes" rows="3" placeholder="Indicaciones especiales, detalles, medidas, materiales..."></textarea></div>
+      </div>
+      <div style="text-align:center;margin-top:24px;"><button class="btn btn-gold btn-lg" onclick="goToCheckout()">Revisar pedido <i class="fas fa-arrow-right"></i></button></div>
+      <div class="footer-link"><a href="#" onclick="navigateTo('delivery');return false;">← Volver</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 6: CHECKOUT ===================== -->
+<div id="screen-checkout" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step">Resumen del Pedido</span>
+  </header>
+  <div style="flex:1;padding:36px 24px;">
+    <div class="container container-sm">
+      <h2 class="anim-fadeInUp" style="font-size:clamp(20px,3.5vw,28px);font-weight:700;text-align:center;margin-bottom:8px;"><i class="fas fa-file-pen" style="color:var(--gold);margin-right:8px;"></i>Resumen del Pedido</h2>
+      <div class="aura-divider anim-fadeInUp d1"></div>
+      <div class="anim-fadeInUp d2" style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:16px;">
+        <h4 class="section-title"><i class="fas fa-user"></i> Datos del cliente</h4>
+        <div id="checkout-client-info"></div>
+      </div>
+      <div class="anim-fadeInUp d3" style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:16px;">
+        <h4 class="section-title"><i class="fas fa-list"></i> Servicios</h4>
+        <div id="checkout-services"></div>
+      </div>
+      <div class="anim-fadeInUp d4" style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:16px;"><div id="checkout-totals"></div></div>
+      <div class="anim-fadeInUp d5" style="text-align:center;padding:12px;background:var(--gold-light);border:1px solid var(--gold-border);border-radius:10px;margin-bottom:24px;">
+        <p style="font-size:12px;color:var(--gold);"><i class="fas fa-info-circle"></i> El pedido entra en producción una vez confirmado el pago.</p>
+      </div>
+      <div style="text-align:center;"><button class="btn btn-gold btn-lg" onclick="confirmOrder()" id="btn-confirm-order"><i class="fas fa-check-circle"></i> Confirmar pedido</button></div>
+      <div class="footer-link"><a href="#" onclick="navigateTo('client-form');return false;">← Volver</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 7: CONFIRMATION ===================== -->
+<div id="screen-confirmation" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step">Pedido Confirmado ✓</span>
+  </header>
+  <div style="flex:1;padding:36px 24px;">
+    <div class="container container-sm" style="text-align:center;">
+      <div style="width:72px;height:72px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;animation:bounceIn .7s ease forwards;" class="btn-confirm-animated">
+        <i class="fas fa-check" style="font-size:32px;color:#fff;"></i>
+      </div>
+      <h2 class="anim-fadeInUp d1" style="font-size:28px;font-weight:700;">¡Pedido Confirmado!</h2>
+      <p class="anim-fadeInUp d2" style="color:var(--text-secondary);font-size:14px;margin-top:6px;">Tu número de pedido es:</p>
+      <p class="anim-fadeInUp d2" style="font-size:26px;font-weight:800;color:var(--gold);margin-bottom:24px;" id="confirmation-order-number">#AURA-0000</p>
+      <div class="anim-fadeInUp d3" style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:18px;">
+        <h4 style="margin-bottom:12px;color:var(--gold);font-size:14px;">Seguí aquí el estado de tu pedido</h4>
+        <div style="background:var(--bg-soft);border-radius:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <code style="font-size:11px;color:var(--text-secondary);word-break:break-all;" id="tracking-url-display"></code>
+          <button class="btn btn-sm btn-outline-gold" onclick="copyTrackingUrl()"><i class="fas fa-copy"></i> Copiar</button>
+        </div>
+        <button class="btn btn-gold btn-sm btn-block" onclick="viewMyOrder()"><i class="fas fa-eye"></i> Ver estado de mi pedido</button>
+      </div>
+      <div class="anim-fadeInUp d4" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;">
+        <button class="btn btn-primary" onclick="generatePDF()"><i class="fas fa-file-pdf"></i> Descargar PDF</button>
+        <button class="btn btn-outline-gold" onclick="sendWhatsApp()"><i class="fab fa-whatsapp"></i> Enviar por WhatsApp</button>
+      </div>
+      <div class="anim-fadeInUp d5" style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:24px;">
+        <div class="tracking-bar" id="confirmation-tracking-bar">
+          <div class="tracking-step active"><div class="tracking-dot">🟢</div><div><div class="tracking-label">Recibido</div></div></div>
+          <div class="tracking-step"><div class="tracking-dot">🟡</div><div><div class="tracking-label">Producción</div></div></div>
+          <div class="tracking-step"><div class="tracking-dot">🔵</div><div><div class="tracking-label">Revisión</div></div></div>
+          <div class="tracking-step"><div class="tracking-dot">🟠</div><div><div class="tracking-label">Listo</div></div></div>
+          <div class="tracking-step"><div class="tracking-dot">✅</div><div><div class="tracking-label">Finalizado</div></div></div>
+        </div>
+      </div>
+      <div style="margin-top:24px;"><button class="btn btn-sm btn-outline" onclick="resetApp()"><i class="fas fa-home"></i> Volver al inicio</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 8: TRACKING LOOKUP ===================== -->
+<div id="screen-tracking-lookup" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step">Seguimiento</span>
+  </header>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 24px;">
+    <div style="max-width:440px;width:100%;text-align:center;">
+      <i class="fas fa-search" style="font-size:40px;color:var(--gold-muted);margin-bottom:16px;"></i>
+      <h2 style="font-size:24px;font-weight:700;margin-bottom:8px;">Seguimiento de Pedido</h2>
+      <p style="color:var(--text-secondary);font-size:13px;margin-bottom:24px;">Ingresá tu número de pedido</p>
+      <div class="form-group"><input type="text" class="form-input" id="tracking-search-input" placeholder="Ej: AURA-001 o #AURA-001" style="text-align:center;font-size:16px;"></div>
+      <button class="btn btn-gold" onclick="lookupOrder()"><i class="fas fa-search"></i> Buscar</button>
+      <div id="tracking-result" style="display:none;margin-top:24px;"></div>
+      <div class="footer-link" style="margin-top:30px;"><a href="#" onclick="navigateTo('welcome');return false;">← Volver al inicio</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN 9: TRACKING DETAIL ===================== -->
+<div id="screen-tracking" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step">Estado del Pedido</span>
+  </header>
+  <div style="flex:1;padding:36px 24px;"><div class="container container-sm" id="tracking-detail-content"></div></div>
+</div>
+
+<!-- ===================== SCREEN 10: ADMIN ===================== -->
+<div id="screen-admin" class="screen">
+  <header class="app-header">
+    <img src="images/logo-icon.png" alt="Aura" class="logo-icon" onclick="navigateTo('welcome')">
+    <div class="header-divider"></div>
+    <span class="header-step" style="color:var(--gold);"><i class="fas fa-shield-alt"></i> AURA CORE</span>
+    <div style="margin-left:auto;"><button class="btn btn-sm btn-outline" onclick="navigateTo('welcome')"><i class="fas fa-home"></i></button></div>
+  </header>
+  <div style="flex:1;padding:18px;">
+    <div class="container container-lg">
+      <div class="grid-4" style="margin-bottom:22px;" id="admin-stats">
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;"><div style="font-size:28px;font-weight:800;color:var(--gold);" id="stat-total">0</div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Total</div></div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;"><div style="font-size:28px;font-weight:800;color:var(--success);" id="stat-received">0</div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Recibidos</div></div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;"><div style="font-size:28px;font-weight:800;color:var(--warning);" id="stat-production">0</div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Producción</div></div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;"><div style="font-size:28px;font-weight:800;color:var(--info);" id="stat-completed">0</div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Completados</div></div>
+      </div>
+      <div class="admin-tabs">
+        <div class="admin-tab active" onclick="switchAdminTab('orders')">Pedidos</div>
+        <div class="admin-tab" onclick="switchAdminTab('prices')">Precios</div>
+      </div>
+      <div id="admin-tab-orders" style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="font-size:15px;font-weight:700;"><i class="fas fa-clipboard-list" style="color:var(--gold);margin-right:6px;"></i>Pedidos</h3>
+          <button class="btn btn-sm btn-outline-gold" onclick="loadAdminOrders()"><i class="fas fa-sync-alt"></i> Actualizar</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Tipo</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="admin-orders-body"><tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:36px;">Cargando...</td></tr></tbody></table>
+        </div>
+      </div>
+      <div id="admin-tab-prices" style="display:none;">
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px;">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:18px;"><i class="fas fa-tags" style="color:var(--gold);margin-right:6px;"></i>Gestión de Precios</h3>
+          <div id="prices-editor">Cargando precios...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-order-detail">
+  <div class="modal-content" style="max-width:560px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h3 id="modal-order-title" style="font-size:17px;font-weight:700;">Pedido</h3>
+      <button style="color:var(--text-muted);font-size:18px;" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="modal-order-body"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-premium-consult">
+  <div class="modal-content" style="max-width:480px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h3 style="font-size:17px;font-weight:700;">Consulta de Estrategia</h3>
+      <button style="color:var(--text-muted);font-size:18px;" onclick="closePremiumModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <p style="color:var(--text-muted);font-size:13px;margin-bottom:18px;" id="premium-modal-service-name"></p>
+    <div class="form-group"><label class="form-label">Nombre y Apellido *</label><input type="text" class="form-input" id="premium-name" placeholder="Tu nombre completo"></div>
+    <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="premium-email" placeholder="tu@email.com"></div>
+    <div class="form-group"><label class="form-label">Teléfono (WhatsApp) *</label><input type="tel" class="form-input" id="premium-phone" placeholder="+54 9 XXXX XX-XXXX"></div>
+    <div class="form-group"><label class="form-label">Contanos sobre tu proyecto</label><textarea class="form-input" id="premium-message" rows="4" placeholder="¿Qué necesitás? ¿Cuál es tu visión?"></textarea></div>
+    <button class="btn btn-gold btn-block" onclick="submitPremiumConsultation()"><i class="fab fa-whatsapp"></i> Enviar consulta</button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
